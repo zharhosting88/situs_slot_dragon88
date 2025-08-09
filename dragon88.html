@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>PERINGATAN SISTEM</title>
+  <style>
+    body {
+  margin: 0;
+  padding: 0;
+  font-family: sans-serif;
+  background: url('https://i.imgur.com/lFi6EcZ.jpeg') no-repeat center center fixed;
+  background-size: cover;
+  color: white;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.halaman {
+  display: none;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.75);
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px red;
+  max-width: 90%;
+}
+
+.active {
+  display: block;
+}
+
+h1, h2 {
+  color: red;
+  font-size: 1.8rem; /* Perbesar font */
+}
+
+p {
+  font-size: 1.2rem; /* Perbesar font */
+}
+
+input {
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 5px;
+  border: none;
+  font-size: 1.1rem;
+  width: 100%;
+  max-width: 300px;
+}
+
+button {
+  padding: 12px 25px;
+  margin-top: 10px;
+  background-color: red;
+  color: white;
+  border: none;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+/* Tambahan untuk layar kecil */
+@media (max-width: 600px) {
+  .halaman {
+    padding: 20px;
+  }
+  h1, h2 {
+    font-size: 1.4rem;
+  }
+  p {
+    font-size: 1rem;
+  }
+  input, button {
+    font-size: 1rem;
+    width: 90%;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <!-- Halaman 1 -->
+  <div class="halaman active" id="halaman1">
+    <h1>⚠️ PERINGATAN KEAMANAN ⚠️</h1>
+    <p>Semua file penting Anda telah berhasil <b>dienkripsi</b> dan disalin ke server kami.</p>
+    <p><b>Jangan mencoba</b> mematikan perangkat atau melakukan reboot.</p>
+    <p>Tindakan tersebut akan mengakibatkan <b>kehilangan data secara permanen.</b></p>
+    <p>Sistem sedang menghubungkan ke server pusat untuk validasi identitas...</p>
+    <p><i>Mohon tunggu...</i></p>
+  </div>
+
+  <!-- Halaman 2 -->
+  <div class="halaman" id="halaman2">
+    <h2>🔐 VERIFIKASI OTENTIKASI</h2>
+    <p>Sistem mendeteksi aktivitas tidak sah pada perangkat Anda.</p>
+    <p>Untuk memulihkan akses ke data Anda, masukkan <b>KODE VERIFIKASI</b> yang dikirimkan oleh sistem.</p>
+    <p><b>Kegagalan</b> memasukkan kode yang benar akan menyebabkan seluruh data disebar secara otomatis dan tidak dapat dikembalikan.</p>
+    <input type="password" id="kode" placeholder="Masukkan kode verifikasi"><br>
+    <button onclick="cekKode()">Verifikasi</button>
+  </div>
+
+  <!-- Halaman 3 -->
+  <div class="halaman" id="halaman3">
+    <h1>💰 INSTRUKSI PEMULIHAN DATA 💰</h1>
+    <p>Seluruh data pribadi, file penting, dokumen, foto, dan akun Anda telah diamankan oleh sistem kami.</p>
+    <p>Untuk memulihkan kembali seluruh file Anda, lakukan transfer sejumlah:</p>
+    <h2>Rp 15.000.000,-</h2>
+    <p>Transfer ke:</p>
+    <p><b>REKENING:</b> 0858-1157-0814 <br><b>A.N.:</b> ONYMOUS </p>
+    <p>Setelah transfer berhasil dilakukan, Anda akan menerima <b>KODE PEMULIHAN</b> melalui email dalam waktu 12 jam.</p>
+    <hr style="margin: 20px 0;">
+    <p><b>❗PERINGATAN:</b><br>
+    - Jika tidak ada pembayaran dalam waktu 24 jam, seluruh data akan <b>di sebar</b> ke public.<br>
+    - Jangan mencoba menghubungi pihak berwajib atau melakukan bypass sistem.</p>
+    <p style="margin-top:20px; font-size: 14px; color: grey;"><i>(Catatan: jika tidak melaksanak perintah instruksi tersebut data anda akan dapat di lihat dan di akses oleh orang)</i></p>
+  </div>
+
+  <!-- Halaman 4 - Pesan Salah 3x -->
+  <div class="halaman" id="halaman4">
+    <h1>❌ AKSES DITOLAK ❌</h1>
+    <p>Maaf, Anda telah salah memasukkan kode sebanyak <b>3 kali percobaan</b>.</p>
+    <p>Seluruh data Anda telah <b>disebarkan ke publik</b> dan tidak dapat dikembalikan.</p>
+    <p><i>(onymous - hacker)</i></p>
+  </div>
+
+  <script>
+    let percobaan = 0; // Hitung jumlah percobaan
+
+    // Ganti ke halaman 2 setelah 10 detik
+    setTimeout(() => {
+      document.getElementById('halaman1').classList.remove('active');
+      document.getElementById('halaman2').classList.add('active');
+    }, 4000);
+
+    // Cek kode input
+    function cekKode() {
+      const kode = document.getElementById('kode').value.trim();
+      if (kode === "onymous") {
+        document.getElementById('halaman2').classList.remove('active');
+        document.getElementById('halaman3').classList.add('active');
+      } else {
+        percobaan++;
+        if (percobaan >= 3) {
+          document.getElementById('halaman2').classList.remove('active');
+          document.getElementById('halaman4').classList.add('active');
+        } else {
+          alert("Kode verifikasi salah! Percobaan ke-" + percobaan);
+        }
+      }
+    }
+  </script>
+
+</body>
+</html>
